@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS clinic_db
+CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE DATABASE IF NOT EXISTS medical_db
+CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE DATABASE IF NOT EXISTS pharmacy_db
+CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE DATABASE IF NOT EXISTS billing_db
+CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
