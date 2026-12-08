@@ -1,3 +1,4 @@
+
 package com.example.medical_record_service.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -8,7 +9,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/medical")
-public class MedicalController {
+public class MedicalTestController {
 
     @GetMapping("/test")
     public Map<String, String> test() {
