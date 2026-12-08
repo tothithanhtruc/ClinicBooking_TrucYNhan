@@ -10,6 +10,7 @@ public class DoctorResponse {
     private Long userId;
 
     private Long specialtyId;
+    private String specialtyCode;
     private String specialtyName;
 
     private String fullName;
@@ -52,6 +53,14 @@ public class DoctorResponse {
 
     public void setSpecialtyId(Long specialtyId) {
         this.specialtyId = specialtyId;
+    }
+
+    public String getSpecialtyCode() {
+        return specialtyCode;
+    }
+
+    public void setSpecialtyCode(String specialtyCode) {
+        this.specialtyCode = specialtyCode;
     }
 
     public String getSpecialtyName() {

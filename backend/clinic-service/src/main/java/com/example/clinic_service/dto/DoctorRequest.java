@@ -20,8 +20,10 @@ public class DoctorRequest {
     @Size(max = 150)
     private String email;
 
+    @Size(max = 20, message = "Số điện thoại tối đa 20 ký tự")
     private String phone;
 
+    @Size(max = 150, message = "Bằng cấp/chức danh tối đa 150 ký tự")
     private String qualification;
 
     @Min(value = 0, message = "Số năm kinh nghiệm không hợp lệ")
@@ -31,10 +33,12 @@ public class DoctorRequest {
     @DecimalMin(value = "0.0", message = "Phí khám không được âm")
     private BigDecimal consultationFee = BigDecimal.ZERO;
 
+    @Size(max = 255, message = "URL ảnh đại diện tối đa 255 ký tự")
     private String avatarUrl;
 
     private String bio;
 
+    @Size(max = 20, message = "Trạng thái tối đa 20 ký tự")
     private String status = "ACTIVE";
 
     public Long getUserId() {
