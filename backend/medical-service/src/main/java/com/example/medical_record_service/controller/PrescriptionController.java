@@ -52,8 +52,8 @@ public class PrescriptionController {
         return ResponseEntity.ok(service.findById(id));
     }
 
-    // Cập nhật trạng thái đơn thuốc
-    @PatchMapping("/prescriptions/{id}/status")
+    // Cập nhật trạng thái đơn thuốc (hỗ trợ cả PATCH và PUT cho OpenFeign)
+    @RequestMapping(value = "/prescriptions/{id}/status", method = {RequestMethod.PATCH, RequestMethod.PUT})
     public ResponseEntity<Prescription> updateStatus(
         @PathVariable Long id,
         @RequestBody Map<String, String> body
