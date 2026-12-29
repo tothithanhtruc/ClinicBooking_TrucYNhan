@@ -1,0 +1,66 @@
+:root {
+  --cb-primary: #0d6efd;
+  --cb-primary-dark: #0a58ca;
+  --cb-primary-light: #e7f1ff;
+  --cb-sky: #f0f7ff;
+  --cb-surface: #ffffff;
+  --cb-bg: #f6f9fc;
+  --cb-text: #1e293b;
+  --cb-text-muted: #64748b;
+  --cb-border: #e2e8f0;
+  --cb-success: #16a34a;
+  --cb-warning: #d97706;
+  --cb-danger: #dc2626;
+  --cb-radius: 0.75rem;
+  --cb-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --cb-shadow-md: 0 8px 24px rgba(13, 110, 253, 0.08);
+  --cb-sidebar-width: 260px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--cb-text);
+  background-color: var(--cb-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+}
+
+.cb-card {
+  background-color: var(--cb-surface);
+  border: 1px solid var(--cb-border);
+  border-radius: var(--cb-radius);
+  box-shadow: var(--cb-shadow-sm);
+}
+
+.cb-card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cb-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--cb-shadow-md);
+}
+
+.cb-section-light {
+  background-color: var(--cb-sky);
+}
+
+.cb-page-title {
+  font-weight: 700;
+  color: var(--cb-text);
+  letter-spacing: -0.01em;
+}
+
+.cb-badge-soft-primary {
+  background-color: var(--cb-primary-light);
+  color: var(--cb-primary-dark);
+  font-weight: 600;
+}
