@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import PagePlaceholder from '../components/common/PagePlaceholder';
+import HomePage from '../pages/customer/HomePage';
 import AdminLayout from '../layouts/admin/AdminLayout';
 import Dashboard from '../pages/admin/Dashboard';
 import PatientManagement from '../pages/admin/clinic/PatientManagement';
@@ -21,17 +22,7 @@ export default function AppRoutes() {
   return (
     <Routes>
       {/* ===== CUSTOMER PUBLIC ROUTES ===== */}
-      <Route
-        path="/"
-        element={
-          <PagePlaceholder
-            title="ClinicBooking — Trang chủ Khách hàng"
-            stageLabel="Giai đoạn 2 — Customer"
-            description="Giao diện Admin đã sẵn sàng tại /admin. Giao diện Customer Layout & Trang chủ sẽ được triển khai ở Giai đoạn tiếp theo."
-            showGatewayCheck
-          />
-        }
-      />
+      <Route path="/" element={<HomePage />} />
       <Route
         path="/about"
         element={
