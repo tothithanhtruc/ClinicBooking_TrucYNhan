@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Search, Bell, Menu, X, Plus } from 'lucide-react';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Trang chủ', href: '#top' },
   { id: 'specialties', label: 'Chuyên khoa', href: '#specialties' },
   { id: 'doctors', label: 'Đội ngũ bác sĩ', href: '#doctors' },
-  { id: 'records', label: 'Hồ sơ sức khỏe', href: '#records' },
+  { id: 'records', label: 'Hồ sơ sức khỏe', to: '/records' },
   { id: 'news', label: 'Tin tức', href: '#news' },
   { id: 'contact', label: 'Liên hệ', href: '#contact' },
 ];
@@ -46,16 +47,34 @@ export default function Navbar({
         <nav className="hidden lg:flex items-center gap-7">
           {NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
+            const className = `relative py-5 text-sm font-medium transition-colors ${
+              isActive
+                ? 'text-slate-900 font-semibold'
+                : 'text-slate-600 hover:text-blue-600'
+            }`;
+
+            if (item.to) {
+              return (
+                <Link
+                  key={item.id}
+                  to={item.to}
+                  onClick={() => onSelectTab(item.id)}
+                  className={className}
+                >
+                  {item.label}
+                  {isActive && (
+                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-slate-900 rounded-full" />
+                  )}
+                </Link>
+              );
+            }
+
             return (
               <a
                 key={item.id}
                 href={item.href}
                 onClick={() => onSelectTab(item.id)}
-                className={`relative py-5 text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'text-slate-900 font-semibold'
-                    : 'text-slate-600 hover:text-blue-600'
-                }`}
+                className={className}
               >
                 {item.label}
                 {isActive && (
@@ -130,23 +149,41 @@ export default function Navbar({
       {/* Mobile Menu */}
       {mobileOpen && (
         <div className="lg:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-1">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              onClick={() => {
-                onSelectTab(item.id);
-                setMobileOpen(false);
-              }}
-              className={`block px-3 py-2 rounded-lg text-sm font-medium ${
-                activeTab === item.id
-                  ? 'bg-blue-50 text-blue-700 font-semibold'
-                  : 'text-slate-600 hover:bg-slate-50'
-              }`}
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) =>
+            item.to ? (
+              <Link
+                key={item.id}
+                to={item.to}
+                onClick={() => {
+                  onSelectTab(item.id);
+                  setMobileOpen(false);
+                }}
+                className={`block px-3 py-2 rounded-lg text-sm font-medium ${
+                  activeTab === item.id
+                    ? 'bg-blue-50 text-blue-700 font-semibold'
+                    : 'text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <a
+                key={item.id}
+                href={item.href}
+                onClick={() => {
+                  onSelectTab(item.id);
+                  setMobileOpen(false);
+                }}
+                className={`block px-3 py-2 rounded-lg text-sm font-medium ${
+                  activeTab === item.id
+                    ? 'bg-blue-50 text-blue-700 font-semibold'
+                    : 'text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                {item.label}
+              </a>
+            )
+          )}
           <button
             type="button"
             onClick={() => {
