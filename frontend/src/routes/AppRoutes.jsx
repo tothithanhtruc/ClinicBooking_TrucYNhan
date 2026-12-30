@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import PagePlaceholder from '../components/common/PagePlaceholder';
 import HomePage from '../pages/customer/HomePage';
+import HealthRecordsPage from '../pages/customer/HealthRecordsPage';
 import AdminLayout from '../layouts/admin/AdminLayout';
 import Dashboard from '../pages/admin/Dashboard';
 import PatientManagement from '../pages/admin/clinic/PatientManagement';
@@ -23,6 +24,7 @@ export default function AppRoutes() {
     <Routes>
       {/* ===== CUSTOMER PUBLIC ROUTES ===== */}
       <Route path="/" element={<HomePage />} />
+      <Route path="/records" element={<HealthRecordsPage />} />
       <Route
         path="/about"
         element={
